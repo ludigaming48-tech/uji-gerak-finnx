@@ -229,7 +229,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   eureka: (c) => {
     const p = idle(c), e = backOut(c.lf / 7);
-    p.aR = blendArm(p.aR, [2.95, 0.05, 0], e); p.hR = 'point'; p.aL = HIP_HAND;
+    p.aR = blendArm(p.aR, [2.35, 0.05, 0], e) // FIX UJI: 2,95 rad = lengan hilang di belakang kartu kepala; p.hR = 'point'; p.aL = HIP_HAND;
     p.y = 0.09 * Math.sin(Math.PI * cl(c.lf / 9)) * (c.lf < 9 ? 1 : 0); p.sq = 1 + 0.06 * Math.sin(Math.PI * cl(c.lf / 9));
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
