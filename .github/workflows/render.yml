@@ -22,4 +22,6 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts Preview out/chunk-${{ matrix.n }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4
       - uses: actions/upload-artifact@v4
-        with: {name: chunk-${{ matrix.n }}, path: out/chunk-${{ matrix.n }}.mp4}
+        with:
+          name: chunk-${{ matrix.n }}
+          path: out/chunk-${{ matrix.n }}.mp4
