@@ -1,0 +1,25 @@
+name: uji-gerak
+on: [workflow_dispatch, push]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 0, frames: "0-99"}
+          - {n: 1, frames: "100-199"}
+          - {n: 2, frames: "200-299"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render chunk
+        env: {VIDEO: uji_gerak}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts Preview out/chunk-${{ matrix.n }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4
+      - uses: actions/upload-artifact@v4
+        with: {name: chunk-${{ matrix.n }}, path: out/chunk-${{ matrix.n }}.mp4}
