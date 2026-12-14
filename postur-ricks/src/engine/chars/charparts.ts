@@ -22,10 +22,10 @@ export const LEG_DROP = 0.23;
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */
 export const FACE = '#fdf9f6';
-const OUT = 0.009;                     // main outline width (m) ~2.8% of head width (reference 2.5-3.2%)
-const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier on the lower/back edge (offset ink under the fill)
+const OUT = 0.0165;                    // GARIS HITAM 2026-12-14, diukur frame tegas Q5/gajah: sisi kepala 2,8-4,1% lebar kepala, sisi bayangan +-5%; ribbon x1,08 -> sisi 3,3%, terang 1,8%, bayangan 5,2% (lama 0,009 = sisi 1,8%)
+const INK_DX = 0.008, INK_DY = 0.011;   // SHAPE: brush weight - ink is heavier on the lower/back edge (offset ink under the fill)
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
-const LIMB_INK = 0.0045;                // limb/hand/foot outline (was 9 mm)
+const LIMB_INK = 0.007;                 // outline lidi/tangan/kaki; total lidi acuan Q5 19-21px/326 dan gajah 14px/244 = 5,7-6,4% lebar kepala
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'raka' | 'rakaKerja' | 'rakaJaga' | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary';
@@ -297,7 +297,7 @@ export type InkFill = ReturnType<typeof primTex>;
 
 /** a limb segment hanging DOWN from its pivot (length len). kinds: arm / leg / bigU (strong upper arm) / bigF */
 // SHAPE: limbs taper toward the extremity (thigh 32->28 mm, shin 28->23, upper arm 27->23, forearm 23->19); widths match at the joints
-const LIMB_W: Record<string, [number, number]> = {leg: [0.0145, 0.013], shin: [0.013, 0.0115], arm: [0.0135, 0.012], fore: [0.012, 0.0105], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
+const LIMB_W: Record<string, [number, number]> = {leg: [0.026, 0.024], shin: [0.024, 0.022], arm: [0.024, 0.022], fore: [0.022, 0.020], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
 export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd'): InkFill {
   const [w, w1] = LIMB_W[kind];
   const col = kind === 'bigU' || kind === 'bigF' ? skin : LIMB;
@@ -316,7 +316,7 @@ export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF',
 }
 export type HandK = 'fist' | 'open' | 'point' | 'thumb';
 export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
-  const r = big ? 0.048 : 0.021, col = big ? skin : LIMB;
+  const r = big ? 0.048 : 0.027, col = big ? skin : LIMB;
   const ps: Prim[] = [];
   if (kind === 'fist') ps.push({c: [0, 0.008, r]});
   if (kind === 'open') ps.push({e: [0, 0.018, r * 1.05, r * 1.3, 0]}, {e: [r * 0.95, 0.0, r * 0.38, r * 0.62, -0.7]});
@@ -326,7 +326,7 @@ export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
 }
 /** shoe at the ankle; side view points to +x. SHAPE: a wedge - square heel, tapered toe that tips up (was an ellipse) */
 export function footTex(view: View, col: string, small = false): InkFill {
-  const k = (small ? 0.8 : 1) * 0.68; // sepatu kecil acuan
+  const k = (small ? 0.8 : 1) * 0.82; // sepatu kecil acuan, dipertegas seiring lidi
   const ps: Prim[] = view === 'side'
     ? [{p: [[-0.03 * k, -0.002], [0.025 * k, -0.006], [0.07 * k, 0.004], [0.098 * k, 0.012 * k], [0.09 * k, 0.03 * k], [-0.026 * k, 0.03 * k], [-0.034 * k, 0.02 * k]]}, {t: [0, -0.01, 0, 0.006, 0.025, 0.025]}]
     : [{p: [[-0.024 * k, -0.002], [0.024 * k, -0.002], [0.044 * k, 0.026 * k], [0.03 * k, 0.034 * k], [-0.03 * k, 0.034 * k], [-0.044 * k, 0.026 * k]]}, {t: [0, -0.01, 0, 0.006, 0.025, 0.025]}];
@@ -374,7 +374,7 @@ export function bodyTex(who: Who, view: View): PartTex {
     const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
     g.beginPath(); P(); g.fillStyle = L.main; g.fill();
     g.save(); g.beginPath(); P(); g.clip();
-    const thin = 0.0075;
+    const thin = 0.0095;
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
     if (who.startsWith('raka')) {
@@ -716,14 +716,14 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
       g.beginPath();
       if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
-      else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+      else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.011); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
       else if (kk === 'lid') { // FACES: RC deadpan - tall black oval, flat upper lid cutting across the top third, lid bar tilts down toward the nose
         g.save(); g.beginPath(); g.moveTo(x - 0.05, -0.006 + s * 0.002); g.lineTo(x + 0.05, -0.006 - s * 0.002); g.lineTo(x + 0.05, 0.06); g.lineTo(x - 0.05, 0.06); g.closePath(); g.clip();
         g.beginPath(); ell(g, x, 0.004, 0.0205, 0.03); g.fillStyle = INK; g.fill(); g.restore();
-        brush(g, [x - s * 0.031, -0.0075 - 0.0005], [x, -0.0075], [x + s * 0.031, -0.0055], 0.009, 0.0095, 0.004); }
-      else if (kk === 'happy') brush(g, [x - 0.026, 0.0075], [x, -0.0315], [x + 0.026, 0.0075], 0.004, 0.013, 0.004);   // SHAPE: tapered arcs
-      else if (kk === 'closed') brush(g, [x - 0.0224, -0.003], [x, 0.027], [x + 0.0224, -0.003], 0.004, 0.012, 0.004);
-      else if (kk === 'blink') { g.moveTo(x - 0.022, 0.004); g.quadraticCurveTo(x, 0.01, x + 0.022, 0.004); g.lineWidth = 0.01; g.strokeStyle = INK; g.stroke(); }
+        brush(g, [x - s * 0.031, -0.0075 - 0.0005], [x, -0.0075], [x + s * 0.031, -0.0055], 0.012, 0.013, 0.005); }
+      else if (kk === 'happy') brush(g, [x - 0.026, 0.0075], [x, -0.0315], [x + 0.026, 0.0075], 0.005, 0.017, 0.005);   // SHAPE: tapered arcs
+      else if (kk === 'closed') brush(g, [x - 0.0224, -0.003], [x, 0.027], [x + 0.0224, -0.003], 0.005, 0.016, 0.005);
+      else if (kk === 'blink') { g.moveTo(x - 0.022, 0.004); g.quadraticCurveTo(x, 0.01, x + 0.022, 0.004); g.lineWidth = 0.014; g.strokeStyle = INK; g.stroke(); }
       else if (kk === 'half' || kk === 'tired') {
         g.ellipse(x, 0, 0.02, 0.026, 0, 0, Math.PI); g.closePath(); g.fillStyle = INK; g.fill();
         g.beginPath(); g.moveTo(x - 0.03, -0.001); g.lineTo(x + 0.03, -0.001); g.lineWidth = 0.009; g.strokeStyle = INK; g.stroke();
@@ -750,7 +750,7 @@ export function browsTex(k: BrowK): PartTex {
 }
 export function mouthTex(m: MouthK, v: Vis): PartTex {
   return mk(`mouth2:${m}:${v}`, 0.28, 0.2, 0.14, 0.08, 1300, (g) => {
-    const L = 0.0095; g.strokeStyle = INK; g.lineWidth = L;
+    const L = 0.0135; g.strokeStyle = INK; g.lineWidth = L; // mulut Q5 11px/326=3,4% kepala
     const openD = (w: number, h: number, teeth = true) => { // open "D" mouth with tongue + top teeth
       const P = () => { g.moveTo(-w, -0.012); g.quadraticCurveTo(0, -0.022, w, -0.012); g.quadraticCurveTo(w * 0.95, h, 0, h); g.quadraticCurveTo(-w * 0.95, h, -w, -0.012); g.closePath(); };
       g.beginPath(); P(); g.fillStyle = '#6a1e2a'; g.fill();

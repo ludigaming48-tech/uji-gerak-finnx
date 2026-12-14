@@ -32,9 +32,9 @@ export type InkOptions = {
 const DEF: Required<InkOptions> = {
   // tuned for a small stage room (camera 1.5-10 m): 3.8 px near -> 2.9 px far (round 2: steadier ~3 px) at 1080x1920
   color: "#060508", strength: 1.0,
-  widthNear: 3.8, widthFar: 2.9, distNear: 1.5, distFar: 14, creaseScale: 0.9,
+  widthNear: 8.5, widthFar: 5.5, distNear: 1.5, distFar: 14, creaseScale: 1.0, // GARIS LATAR 2026-12-14: gajah 720 tepi/ubin dekat 5-10px (=7,5-15 di 1080), jauh 3-5px; lama 3,8/2,9 terlalu tipis
   depthLo: 0.012, depthHi: 0.035, angleLo: 35, angleHi: 50,
-  concaveGain: 0.0, // no lines on concave joins (floor/wall, baseboards); convex creases only
+  concaveGain: 0.55, // sudut dalam lantai/dinding/kusen ikut bergaris, lebih lembut dari siluet
   farOpacity: 0.85, fadeNear: 18, fadeFar: 30,
 };
 
@@ -106,7 +106,7 @@ varying vec2 vUv;
 // pixel steps along x, y and both diagonals, and their length in px
 const vec2 STEP[4] = vec2[4](vec2(1.0, 0.0), vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, -1.0));
 const float SLEN[4] = float[4](1.0, 1.0, 1.41421, 1.41421);
-#define RMAX 7   // covers 5.0 px x pxScale 1.2 (+0.5 AA ramp)
+#define RMAX 12   // covers 5.0 px x pxScale 1.2 (+0.5 AA ramp)
 
 // textureLod: explicit LOD inside loops (nearest-filtered targets, no derivatives needed)
 float dist(sampler2D t, vec2 uv) { return -perspectiveDepthToViewZ(textureLod(t, uv, 0.0).x, cNear, cFar); }

@@ -149,7 +149,7 @@ export function drawTiles() { // cream / teal checker linoleum, bevelled, scuffe
     g.fillStyle = 'rgba(36,23,38,.18)'; g.fillRect(i * 128 + 4, j * 128 + 119, 120, 5); g.fillRect(i * 128 + 119, j * 128 + 4, 5, 120);
     g.fillStyle = `rgba(36,23,38,${rnd() * 0.07})`; g.fillRect(i * 128, j * 128, 128, 128);
   }
-  g.strokeStyle = 'rgba(36,23,38,.5)'; g.lineWidth = 4; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); }
+  g.strokeStyle = 'rgba(36,23,38,.85)'; g.lineWidth = 8; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); }
   speck(g, 512, 512, 1400, 0.09, rnd, 3);
   g.strokeStyle = 'rgba(36,23,38,.07)'; g.lineWidth = 6; for (let k = 0; k < 7; k++) { g.beginPath(); const x = rnd() * 512, y = rnd() * 512; g.moveTo(x, y); g.lineTo(x + 70 + rnd() * 60, y + rnd() * 30 - 15); g.stroke(); }
   return rep(tex(c));
@@ -199,7 +199,7 @@ export function drawWood(base: string, o: {planks?: number; vertical?: boolean; 
     g.fillStyle = `rgba(${rnd() < 0.5 ? '255,235,200' : '30,12,4'},${0.05 + rnd() * 0.1})`; g.fillRect(0, y0, 256, ph);
     g.lineWidth = 1.6; for (let k = 0; k < 9; k++) { const y = y0 + 4 + rnd() * (ph - 8); g.strokeStyle = `rgba(40,18,6,${0.10 + rnd() * (o.dark ?? 0.16)})`; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(70, y + (rnd() - 0.5) * 6, 160, y + (rnd() - 0.5) * 6, 256, y + (rnd() - 0.5) * 3); g.stroke(); }
     if (o.knots !== false && rnd() < 0.6) { const kx = rnd() * 256, ky = y0 + ph * (0.3 + rnd() * 0.4); g.strokeStyle = 'rgba(40,18,6,.3)'; g.lineWidth = 2; for (let r = 3; r < 10; r += 3) { g.beginPath(); g.ellipse(kx, ky, r * 1.8, r * 0.8, 0, 0, 7); g.stroke(); } }
-    g.fillStyle = 'rgba(30,12,4,.55)'; g.fillRect(0, y0, 256, 2.5); g.fillStyle = 'rgba(255,230,190,.14)'; g.fillRect(0, y0 + 2.5, 256, 2);
+    g.fillStyle = 'rgba(30,12,4,.8)'; g.fillRect(0, y0, 256, 4.5); g.fillStyle = 'rgba(255,230,190,.14)'; g.fillRect(0, y0 + 2.5, 256, 2);
   }
   g.restore(); return rep(tex(c));
 }
@@ -238,7 +238,7 @@ export function drawSidewalk(base = '#b9b3a8') {   // v18: 2x2 paving slabs, eac
     const gr = g.createRadialGradient(x + 64, y + 64, 20, x + 64, y + 64, 92); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(70,50,45,.16)'); g.fillStyle = gr; g.fillRect(x, y, 128, 128);
     for (let k = 0; k < 2; k++) { g.beginPath(); g.ellipse(x + 20 + rnd() * 88, y + 20 + rnd() * 88, 8 + rnd() * 18, 5 + rnd() * 10, rnd() * 3, 0, 7); g.fillStyle = 'rgba(80,60,55,.07)'; g.fill(); } }
   speck(g, 256, 256, 1400, 0.18, rnd, 2, '255,255,255'); speck(g, 256, 256, 900, 0.12, rnd, 2);
-  g.strokeStyle = 'rgba(36,23,38,.5)'; g.lineWidth = 4; g.strokeRect(0, 0, 256, 256); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.lineWidth = 3; g.stroke(); return rep(tex(c)); }
+  g.strokeStyle = 'rgba(36,23,38,.9)'; g.lineWidth = 9; g.strokeRect(0, 0, 256, 256); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.lineWidth = 7; g.stroke(); return rep(tex(c)); } // nat ubin tegas seperti halaman gajah
 export function drawBurlap() { const [c, g] = mk(128, 128), rnd = R(4); g.fillStyle = '#d6b98a'; g.fillRect(0, 0, 128, 128);
   for (let i = 0; i < 128; i += 4) { g.fillStyle = 'rgba(90,60,30,.16)'; g.fillRect(i, 0, 1.6, 128); g.fillRect(0, i, 128, 1.6); } speck(g, 128, 128, 300, 0.2, rnd, 2);
   g.fillStyle = 'rgba(90,40,30,.75)'; g.font = `900 30px ${FONT}`; g.textAlign = 'center'; g.fillText('FLOUR', 64, 66); g.font = `900 14px ${FONT}`; g.fillText('50 LBS', 64, 88); return tex(c); }
